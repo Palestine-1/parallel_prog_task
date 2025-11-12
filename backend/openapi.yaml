@@ -1,0 +1,102 @@
+openapi: 3.0.3
+info:
+  title: Cleaning Store Inventory API
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000
+paths:
+  /api/login:
+    post:
+      summary: Login and obtain JWT token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+              required: [username, password]
+      responses:
+        '200':
+          description: Successful login
+  /api/products:
+    get:
+      summary: List products
+      parameters:
+        - in: query
+          name: search
+          schema:
+            type: string
+        - in: query
+          name: availability
+          schema:
+            type: string
+            enum: [low, out]
+      responses:
+        '200':
+          description: List of products
+    post:
+      summary: Create product
+      responses:
+        '201':
+          description: Product created
+  /api/sales:
+    get:
+      summary: List sales
+      responses:
+        '200':
+          description: Sales list
+    post:
+      summary: Create sale
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                items:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      product_id:
+                        type: integer
+                      quantity:
+                        type: integer
+                discount_amount:
+                  type: number
+                discount_percent:
+                  type: number
+              required: [items]
+      responses:
+        '201':
+          description: Sale created
+  /api/reports/sales:
+    get:
+      summary: Sales report
+      parameters:
+        - in: query
+          name: from
+          schema:
+            type: string
+        - in: query
+          name: to
+          schema:
+            type: string
+        - in: query
+          name: employee
+          schema:
+            type: integer
+        - in: query
+          name: export
+          schema:
+            type: string
+            enum: [csv]
+      responses:
+        '200':
+          description: Sales report data
